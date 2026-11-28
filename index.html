@@ -1260,34 +1260,28 @@ body.locked { overflow: auto; }
                     required
                 >
 
-                <label class="radio-option">
+                <div class="attendance-options">
 
-                    <input
-                        type="radio"
-                        name="attendance"
-                        value="Կմասնակցեմ"
-                        required
-                    >
+    <label class="radio-option">
+        <input type="radio"
+               name="attendance"
+               value="Կմասնակցեմ"
+               required>
 
-                    <span>
-                        Սիրով կմասնակցեմ 🤍
-                    </span>
+        <span class="attendance-emoji">🤍</span>
+        <span>Սիրով կմասնակցեմ</span>
+    </label>
 
-                </label>
+    <label class="radio-option">
+        <input type="radio"
+               name="attendance"
+               value="Չեմ կարող մասնակցել">
 
-                <label class="radio-option">
+        <span class="attendance-emoji">😔</span>
+        <span>Ցավոք, չեմ կարող մասնակցել</span>
+    </label>
 
-                    <input
-                        type="radio"
-                        name="attendance"
-                        value="Չեմ կարող մասնակցել"
-                    >
-
-                    <span>
-                        Ցավոք, չեմ կարող մասնակցել 😔
-                    </span>
-
-                </label>
+</div>
 
                 <input
                     type="hidden"
