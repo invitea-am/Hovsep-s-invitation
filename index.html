@@ -1332,12 +1332,7 @@ section {
            value="0">
 
 </div>
-                            min="1"
-                            step="1"
-                            inputmode="numeric"
-                        >
-
-                    </div>
+                        
 
                     <!-- EVENT INFORMATION -->
 
@@ -2035,7 +2030,21 @@ form.addEventListener('submit', async e => {
 
     try {
 
-        const formData = new FormData(form);
+        updateGuestCount();
+
+const formData = new FormData(form);
+
+const adultCount = attending
+    ? Number(document.getElementById('adults').value || 0)
+    : 0;
+
+const childCount = attending
+    ? Number(document.getElementById('children').value || 0)
+    : 0;
+
+formData.set('adults', String(adultCount));
+formData.set('children', String(childCount));
+formData.set('guest_count', String(adultCount + childCount));
 
         if (!attending) {
 
