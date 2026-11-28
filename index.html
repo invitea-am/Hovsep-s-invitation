@@ -5,20 +5,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#F4EFE7">
-
 <title>Հովսեփի ծննդյան հրավեր </title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Armenian:wght@400;500&family=Noto+Sans+Armenian:wght@300;400;500;600&family=Bodoni+Moda:ital,wght@1,400&display=swap" rel="stylesheet">
 
 <style>
-
-/* =========================
-   NAVY & SILVER
-========================= */
-
 :root {
     --navy: #23344D;
     --navy-light: #526781;
@@ -98,17 +91,11 @@ h1, h2, h3 {
 }
 
 @keyframes heartbeat {
-    0%, 100% {
-        transform: scale(1);
-    }
-    50% {
-        transform: scale(1.12);
-    }
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.12); }
 }
 
-/* =========================
-   OPENING SCREEN
-========================= */
+/* OPENING SCREEN */
 
 .cover {
     position: fixed;
@@ -198,9 +185,7 @@ h1, h2, h3 {
     }
 }
 
-/* =========================
-   SWIPE TO OPEN
-========================= */
+/* SWIPE TO OPEN */
 
 .swipe-button {
     position: absolute;
@@ -238,9 +223,7 @@ h1, h2, h3 {
     }
 }
 
-/* =========================
-   METALLIC BALLOONS
-========================= */
+/* METALLIC BALLOONS */
 
 .balloon {
     position: absolute;
@@ -350,9 +333,7 @@ h1, h2, h3 {
     }
 }
 
-/* =========================
-   SILVER SPARKLES
-========================= */
+/* SILVER SPARKLES */
 
 .sparkle {
     position: absolute;
@@ -399,9 +380,7 @@ h1, h2, h3 {
     }
 }
 
-/* =========================
-   MAIN INVITATION
-========================= */
+/* MAIN INVITATION */
 
 main {
     max-width: 650px;
@@ -438,9 +417,7 @@ section {
     transform: translateY(0);
 }
 
-/* =========================
-   CALENDAR
-========================= */
+/* CALENDAR */
 
 .calendar-section {
     padding-top: 65px;
@@ -555,9 +532,7 @@ section {
 }
 
 @keyframes drawHeart {
-    to {
-        stroke-dashoffset: 0;
-    }
+    to { stroke-dashoffset: 0; }
 }
 
 .calendar-caption {
@@ -567,9 +542,7 @@ section {
     color: var(--navy);
 }
 
-/* =========================
-   COUNTDOWN — SILVER
-========================= */
+/* COUNTDOWN */
 
 .countdown-section {
     background: linear-gradient(
@@ -643,9 +616,7 @@ section {
     color: var(--navy-light);
 }
 
-/* =========================
-   VENUE
-========================= */
+/* VENUE */
 
 .venue-section {
     background: var(--cream);
@@ -662,12 +633,8 @@ section {
 }
 
 @keyframes locationFloat {
-    0%, 100% {
-        transform: translateY(0);
-    }
-    50% {
-        transform: translateY(-5px);
-    }
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
 }
 
 .venue-name {
@@ -716,9 +683,7 @@ section {
     margin-top: 10px;
 }
 
-/* =========================
-   RSVP
-========================= */
+/* RSVP */
 
 .rsvp-section {
     background: linear-gradient(
@@ -875,9 +840,7 @@ section {
     color: #A05252;
 }
 
-/* =========================
-   CLOSING SECTION
-========================= */
+/* CLOSING SECTION */
 
 .footer {
     position: relative;
@@ -933,33 +896,20 @@ section {
     margin-top: 45px;
 }
 
-/* =========================
-   NAVY & SILVER CONFETTI
-========================= */
+/* NEW NAVY, SILVER & WHITE CONFETTI */
 
-.confetti {
+#confettiCanvas {
     position: fixed;
-    top: -25px;
-    z-index: 200;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 9999;
     pointer-events: none;
-    animation: confettiFall linear forwards;
 }
 
-@keyframes confettiFall {
-    to {
-        transform:
-            translate(var(--drift), 110vh)
-            rotate(720deg);
-        opacity: 0;
-    }
-}
-
-/* =========================
-   MOBILE OPTIMIZATION
-========================= */
+/* MOBILE OPTIMIZATION */
 
 @media (max-width: 360px) {
-
     section {
         padding-left: 18px;
         padding-right: 18px;
@@ -993,7 +943,6 @@ section {
 }
 
 @media (max-height: 650px) {
-
     .cover-content {
         margin-bottom: 65px;
     }
@@ -1025,7 +974,6 @@ section {
 }
 
 @media (prefers-reduced-motion: reduce) {
-
     *, *::before, *::after {
         animation-duration: .01ms !important;
         transition-duration: .01ms !important;
@@ -1041,7 +989,6 @@ section {
         stroke-dashoffset: 0;
     }
 }
-
 </style>
 
 <noscript>
@@ -1056,9 +1003,7 @@ body.locked { overflow: auto; }
 
 <body class="locked">
 
-<!-- ======================
-     OPENING SCREEN
-======================= -->
+<!-- OPENING SCREEN -->
 
 <div class="cover" id="cover">
 
@@ -1119,14 +1064,11 @@ body.locked { overflow: auto; }
 
 <main id="invitation">
 
-    <!-- ======================
-         CALENDAR
-    ======================= -->
+    <!-- CALENDAR -->
 
     <section class="calendar-section">
 
         <div class="balloon calendar-balloon-left"></div>
-
         <div class="balloon silver calendar-balloon-right"></div>
 
         <span class="sparkle s1">✧</span>
@@ -1135,7 +1077,7 @@ body.locked { overflow: auto; }
         <div class="reveal">
 
             <div class="ornament">
-                <span class="white-heart">🤍</span>
+                <span class="white-heart"></span>
             </div>
 
             <h2 class="section-title">
@@ -1176,14 +1118,11 @@ body.locked { overflow: auto; }
 
     </section>
 
-    <!-- ======================
-         COUNTDOWN
-    ======================= -->
+    <!-- COUNTDOWN -->
 
     <section class="countdown-section">
 
         <div class="balloon silver countdown-balloon-left"></div>
-
         <div class="balloon countdown-balloon-right"></div>
 
         <span class="sparkle s1">✧</span>
@@ -1193,9 +1132,8 @@ body.locked { overflow: auto; }
 
             <div class="ornament">✦</div>
 
-            <h2 class="section-title"
-                id="countdown-title">
-                Մնացել...
+            <h2 class="section-title" id="countdown-title">
+                Մնացել է...
             </h2>
 
             <div class="countdown">
@@ -1226,9 +1164,7 @@ body.locked { overflow: auto; }
 
     </section>
 
-    <!-- ======================
-         VENUE
-    ======================= -->
+    <!-- VENUE -->
 
     <section class="venue-section">
 
@@ -1251,7 +1187,6 @@ body.locked { overflow: auto; }
                  aria-hidden="true">
 
                 <path d="M21 10c0 7-9 16-9 16S3 17 3 10a9 9 0 1 1 18 0Z"/>
-
                 <circle cx="12" cy="10" r="3.5"/>
 
             </svg>
@@ -1266,7 +1201,6 @@ body.locked { overflow: auto; }
                rel="noopener noreferrer">
 
                 Ինչպես հասնել
-
                 <span>↗</span>
 
             </a>
@@ -1285,14 +1219,11 @@ body.locked { overflow: auto; }
 
     </section>
 
-    <!-- ======================
-         RSVP
-    ======================= -->
+    <!-- RSVP -->
 
     <section class="rsvp-section">
 
         <div class="balloon rsvp-balloon-left"></div>
-
         <div class="balloon silver rsvp-balloon-right"></div>
 
         <span class="sparkle s1">✦</span>
@@ -1317,11 +1248,8 @@ body.locked { overflow: auto; }
                   action="https://formspree.io/f/mwlojnen"
                   method="POST">
 
-                <label class="field-label"
-                       for="guest-name">
-
+                <label class="field-label" for="guest-name">
                     Անուն, ազգանուն
-
                 </label>
 
                 <input
@@ -1403,9 +1331,7 @@ body.locked { overflow: auto; }
 
     </section>
 
-    <!-- ======================
-         CLOSING
-    ======================= -->
+    <!-- CLOSING -->
 
     <footer class="footer">
 
@@ -1449,9 +1375,7 @@ body.locked { overflow: auto; }
 
 <script>
 
-/* =========================
-   OPENING ANIMATION
-========================= */
+/* OPENING ANIMATION */
 
 const cover = document.getElementById('cover');
 const invitation = document.getElementById('invitation');
@@ -1481,15 +1405,14 @@ function openInvitation() {
         behavior: 'instant'
     });
 
+    // Confetti bursts as the cover slides upward.
+    launchConfetti();
+
+    initializeReveal();
+
     setTimeout(() => {
-
         cover.setAttribute('aria-hidden', 'true');
-
-        launchConfetti();
-
-        initializeReveal();
-
-    }, 500);
+    }, 1300);
 }
 
 document.getElementById('openButton')
@@ -1512,9 +1435,7 @@ cover.addEventListener('touchend', e => {
     );
 
     if (distanceY > 45 && distanceY > distanceX) {
-
         openInvitation();
-
     }
 
 }, { passive: true });
@@ -1522,17 +1443,13 @@ cover.addEventListener('touchend', e => {
 cover.addEventListener('wheel', e => {
 
     if (e.deltaY > 15) {
-
         openInvitation();
-
     }
 
 }, { passive: true });
 
 
-/* =========================
-   SCROLL ANIMATIONS
-========================= */
+/* SCROLL ANIMATIONS */
 
 function initializeReveal() {
 
@@ -1548,7 +1465,6 @@ function initializeReveal() {
                 if (entry.isIntersecting) {
 
                     entry.target.classList.add('visible');
-
                     observer.unobserve(entry.target);
 
                 }
@@ -1560,27 +1476,20 @@ function initializeReveal() {
         });
 
         elements.forEach(el => {
-
             observer.observe(el);
-
         });
 
     } else {
 
         elements.forEach(el => {
-
             el.classList.add('visible');
-
         });
 
     }
-
 }
 
 
-/* =========================
-   DECEMBER 2026 CALENDAR
-========================= */
+/* DECEMBER 2026 CALENDAR */
 
 const calendar = document.getElementById('calendar');
 
@@ -1591,9 +1500,7 @@ const offset = (firstDay + 6) % 7;
 for (let i = 0; i < offset; i++) {
 
     const blank = document.createElement('div');
-
     blank.className = 'day';
-
     calendar.appendChild(blank);
 
 }
@@ -1603,7 +1510,6 @@ for (let day = 1; day <= 31; day++) {
     const cell = document.createElement('div');
 
     cell.className = 'day';
-
     cell.textContent = day;
 
     if (day === 14) {
@@ -1638,14 +1544,10 @@ for (let day = 1; day <= 31; day++) {
     }
 
     calendar.appendChild(cell);
-
 }
 
 
-/* =========================
-   LIVE COUNTDOWN
-   ARMENIA TIME
-========================= */
+/* LIVE COUNTDOWN — ARMENIA TIME */
 
 const eventDate = new Date(
     '2026-12-14T18:00:00+04:00'
@@ -1692,7 +1594,6 @@ function updateCountdown() {
             .textContent = 'Այսօր է մեր տոնը։';
 
     }
-
 }
 
 updateCountdown();
@@ -1700,9 +1601,9 @@ updateCountdown();
 setInterval(updateCountdown, 1000);
 
 
-/* =========================
-   NAVY & SILVER CONFETTI
-========================= */
+/* NEW CINEMATIC CONFETTI BURST */
+
+let confettiFrame = 0;
 
 function launchConfetti() {
 
@@ -1710,86 +1611,220 @@ function launchConfetti() {
         '(prefers-reduced-motion: reduce)'
     ).matches) return;
 
-    const colors = [
+    cancelAnimationFrame(confettiFrame);
 
-        '#23344D',
-        '#526781',
-        '#BFC3C9',
-        '#DCE3EC',
-        '#8995A5',
-        '#FFFFFF',
-        '#C8BBAA'
+    let canvas = document.getElementById('confettiCanvas');
 
-    ];
+    if (!canvas) {
 
-    for (let i = 0; i < 65; i++) {
+        canvas = document.createElement('canvas');
 
-        const piece = document.createElement('div');
+        canvas.id = 'confettiCanvas';
 
-        piece.className = 'confetti';
+        canvas.setAttribute('aria-hidden', 'true');
 
-        piece.setAttribute('aria-hidden', 'true');
-
-        piece.style.left =
-            Math.random() * 100 + 'vw';
-
-        if (i % 14 === 0) {
-
-            piece.textContent = '🤍';
-
-            piece.style.fontSize =
-                12 + Math.random() * 9 + 'px';
-
-        } else if (i % 7 === 0) {
-
-            piece.textContent = '✦';
-
-            piece.style.color = '#8995A5';
-
-            piece.style.fontSize =
-                10 + Math.random() * 12 + 'px';
-
-        } else {
-
-            piece.style.width =
-                3 + Math.random() * 5 + 'px';
-
-            piece.style.height =
-                6 + Math.random() * 10 + 'px';
-
-            piece.style.background =
-                colors[Math.floor(
-                    Math.random() * colors.length
-                )];
-
-            piece.style.borderRadius =
-                Math.random() > .5 ? '50%' : '1px';
-
-        }
-
-        piece.style.animationDuration =
-            2 + Math.random() * 3 + 's';
-
-        piece.style.animationDelay =
-            Math.random() * .7 + 's';
-
-        piece.style.setProperty(
-            '--drift',
-            (Math.random() * 200 - 100) + 'px'
-        );
-
-        document.body.appendChild(piece);
-
-        setTimeout(() => piece.remove(), 6500);
+        document.body.appendChild(canvas);
 
     }
 
+    const ctx = canvas.getContext('2d');
+
+    if (!ctx) {
+        canvas.remove();
+        return;
+    }
+
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+
+    const dpr = Math.min(
+        window.devicePixelRatio || 1,
+        2
+    );
+
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    // Midnight navy, metallic silver and pearl white.
+    const colors = [
+        '#23344D',
+        '#19283D',
+        '#526781',
+        '#BFC3C9',
+        '#E5E8ED',
+        '#FFFFFF',
+        '#929CAA'
+    ];
+
+    const particles = Array.from(
+        { length: 150 },
+        (_, i) => {
+
+            const side = i % 2 === 0 ? 1 : -1;
+
+            return {
+
+                x: side === 1 ? -5 : w + 5,
+
+                y: h * 0.70 + Math.random() * 45,
+
+                vx: side * (
+                    2 + Math.random() * 8
+                ) * Math.max(1, w / 390),
+
+                vy: -5 - Math.random() * 10,
+
+                gravity: 0.10 + Math.random() * 0.06,
+
+                angle: Math.random() * Math.PI * 2,
+
+                spin: (Math.random() - 0.5) * 0.25,
+
+                size: 4 + Math.random() * 7,
+
+                color: colors[i % colors.length],
+
+                star: i % 12 === 0,
+
+                phase: Math.random() * Math.PI * 2
+
+            };
+
+        }
+    );
+
+    const start = performance.now();
+
+    let last = start;
+
+    function animate(now) {
+
+        const dt = Math.min(
+            (now - last) / 16.67,
+            2
+        );
+
+        last = now;
+
+        const age = now - start;
+
+        ctx.clearRect(0, 0, w, h);
+
+        particles.forEach(p => {
+
+            p.x += p.vx * dt;
+            p.y += p.vy * dt;
+
+            p.vy += p.gravity * dt;
+
+            p.vx *= Math.pow(0.985, dt);
+
+            p.angle += p.spin * dt;
+            p.phase += 0.13 * dt;
+
+            ctx.save();
+
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.angle);
+
+            ctx.globalAlpha = Math.max(
+                0,
+                Math.min(1, (4400 - age) / 850)
+            );
+
+            ctx.scale(
+                Math.cos(p.phase) * 0.8 + 0.2,
+                1
+            );
+
+            if (p.star) {
+
+                ctx.fillStyle = p.color;
+
+                ctx.beginPath();
+
+                for (let k = 0; k < 8; k++) {
+
+                    const angle = k * Math.PI / 4;
+
+                    const radius = k % 2 === 0
+                        ? p.size
+                        : p.size * 0.25;
+
+                    const x = Math.cos(angle) * radius;
+
+                    const y = Math.sin(angle) * radius;
+
+                    if (k === 0) {
+
+                        ctx.moveTo(x, y);
+
+                    } else {
+
+                        ctx.lineTo(x, y);
+
+                    }
+                }
+
+                ctx.closePath();
+                ctx.fill();
+
+            } else {
+
+                const gradient = ctx.createLinearGradient(
+                    -p.size / 2,
+                    0,
+                    p.size / 2,
+                    0
+                );
+
+                gradient.addColorStop(0, p.color);
+
+                gradient.addColorStop(
+                    0.5,
+                    p.color === '#FFFFFF'
+                        ? '#E0E4EA'
+                        : '#F6F8FC'
+                );
+
+                gradient.addColorStop(1, p.color);
+
+                ctx.fillStyle = gradient;
+
+                ctx.fillRect(
+                    -p.size / 2,
+                    -p.size * 0.7,
+                    p.size,
+                    p.size * 1.4
+                );
+
+            }
+
+            ctx.restore();
+
+        });
+
+        if (age < 4400) {
+
+            confettiFrame =
+                requestAnimationFrame(animate);
+
+        } else {
+
+            ctx.clearRect(0, 0, w, h);
+
+            canvas.remove();
+
+        }
+    }
+
+    confettiFrame = requestAnimationFrame(animate);
 }
 
 
-/* =========================
-   FORMSPREE RSVP
-========================= */
+/* FORMSPREE RSVP */
 
 const FORMSPREE_ENDPOINT =
     'https://formspree.io/f/mwlojnen';
