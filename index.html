@@ -5,12 +5,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#F4EFE7">
-<title>Հովսեփի ծննդյան հրավեր </title>
+
+<title>Հովսեփի ծննդյան հրավեր</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Armenian:wght@400;500&family=Noto+Sans+Armenian:wght@300;400;500;600&family=Bodoni+Moda:ital,wght@1,400&display=swap" rel="stylesheet">
 
 <style>
+
 :root {
     --navy: #23344D;
     --navy-light: #526781;
@@ -90,8 +93,13 @@ h1, h2, h3 {
 }
 
 @keyframes heartbeat {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.12); }
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.12);
+    }
 }
 
 /* OPENING SCREEN */
@@ -150,17 +158,18 @@ h1, h2, h3 {
 }
 
 .cover-name {
-    font-size: clamp(39px, 11vw, 62px);
-    line-height: 1.5;
+    font-size: clamp(25px, 7vw, 42px);
+    line-height: 1.4;
+    margin-top: 8px;
     color: var(--navy);
 }
 
 .cover-description {
     font-family: 'Noto Serif Armenian', serif;
     font-style: italic;
-    font-size: clamp(19px, 5vw, 25px);
-    line-height: 1.9;
-    margin-top: 12px;
+    font-size: clamp(17px, 4.6vw, 22px);
+    line-height: 1.6;
+    margin: 0;
 }
 
 .cover-date {
@@ -178,6 +187,7 @@ h1, h2, h3 {
         opacity: 0;
         transform: translateY(22px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
@@ -216,6 +226,7 @@ h1, h2, h3 {
         transform: translateY(5px) rotate(45deg);
         opacity: .5;
     }
+
     50% {
         transform: translateY(-9px) rotate(45deg);
         opacity: 1;
@@ -327,6 +338,7 @@ h1, h2, h3 {
     0%, 100% {
         transform: translateY(0) rotate(-4deg);
     }
+
     50% {
         transform: translateY(-17px) rotate(5deg);
     }
@@ -373,6 +385,7 @@ h1, h2, h3 {
         opacity: .9;
         transform: scale(1);
     }
+
     50% {
         opacity: .25;
         transform: scale(.7);
@@ -470,432 +483,398 @@ section {
 }
 
 .calendar-title {
-    font-size: 30px;
-    margin-bottom: 8px;
+    font-size: 26px;
+    margin-bottom: 7px;
 }
 
 .calendar-year {
-    font-size: 28px;
-    color: var(--navy-light);
-    margin-bottom: 30px;
+    font-size: 16px;
     letter-spacing: 3px;
+    color: var(--silver-dark);
+    margin-bottom: 25px;
 }
 
+.weekdays,
 .calendar-grid {
     display: grid;
     grid-template-columns: repeat(7, minmax(0, 1fr));
-    gap: 7px;
+    gap: 3px;
 }
 
-.weekday {
+.weekdays {
     font-size: 10px;
-    font-weight: 500;
-    color: var(--navy-light);
-    padding-bottom: 12px;
+    color: var(--silver-dark);
+    margin-bottom: 12px;
 }
 
 .day {
     position: relative;
     aspect-ratio: 1;
     display: flex;
-    justify-content: center;
     align-items: center;
-    font-size: 14px;
+    justify-content: center;
+    font-size: 13px;
 }
 
-.special {
+.day.special {
     font-weight: 600;
     color: var(--navy);
 }
 
 .heart-mark {
     position: absolute;
-    width: 125%;
-    height: 125%;
+    width: 115%;
+    height: 115%;
+    inset: -7.5%;
     overflow: visible;
     pointer-events: none;
 }
 
 .heart-mark path {
-    fill: #BFC3C920;
+    fill: none;
     stroke: var(--navy);
-    stroke-width: 2;
+    stroke-width: 1.8;
     stroke-linecap: round;
     stroke-linejoin: round;
     stroke-dasharray: 200;
     stroke-dashoffset: 200;
-}
-
-.visible .heart-mark path {
-    animation: drawHeart 2s .5s forwards;
+    animation: drawHeart 2s ease forwards;
+    animation-delay: 1.5s;
 }
 
 @keyframes drawHeart {
-    to { stroke-dashoffset: 0; }
-}
-
-.calendar-caption {
-    font-size: 12px;
-    margin-top: 28px;
-    line-height: 1.9;
-    color: var(--navy);
-}
-
-/* COUNTDOWN */
-
-.countdown-section {
-    background: linear-gradient(
-        145deg,
-        #DCE1E8 0%,
-        #F9F8F5 50%,
-        #D4DAE2 100%
-    );
-    padding: 55px 20px 65px;
-}
-
-.countdown-section::before {
-    content: '';
-    position: absolute;
-    inset: 12px;
-    border: 1px solid #8995A570;
-    pointer-events: none;
-}
-
-.countdown-balloon-left {
-    top: -65px;
-    left: -30px;
-    width: 110px;
-    height: 135px;
-}
-
-.countdown-balloon-right {
-    bottom: -85px;
-    right: -30px;
-    width: 120px;
-    height: 145px;
-    animation-delay: -3s;
-}
-
-.countdown {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 8px;
-    max-width: 430px;
-    margin: 30px auto 0;
-}
-
-.time-box {
-    position: relative;
-    padding: 19px 3px;
-    border: 1px solid #9CA8B9;
-    border-radius: 5px;
-    background: linear-gradient(
-        145deg,
-        #FFFFFFA0,
-        #E3E7EC60
-    );
-    box-shadow:
-        0 5px 15px #23344D08,
-        inset 0 1px 0 #FFFFFF;
-}
-
-.time-value {
-    display: block;
-    font-family: 'Bodoni Moda', Georgia, serif;
-    font-style: italic;
-    font-size: clamp(30px, 9vw, 46px);
-    font-variant-numeric: tabular-nums;
-    color: var(--navy);
-}
-
-.time-label {
-    display: block;
-    font-size: 10px;
-    margin-top: 8px;
-    color: var(--navy-light);
+    to {
+        stroke-dashoffset: 0;
+    }
 }
 
 /* VENUE */
 
 .venue-section {
-    background: var(--cream);
-    padding-top: 65px;
-    padding-bottom: 65px;
-}
-
-.venue-icon {
-    width: 33px;
-    height: 38px;
-    color: var(--navy-light);
-    margin: 12px auto 20px;
-    animation: locationFloat 3s ease-in-out infinite;
-}
-
-@keyframes locationFloat {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-5px); }
+    background: #FFFCF7;
 }
 
 .venue-name {
-    font-size: clamp(27px, 7vw, 37px);
-    line-height: 1.6;
-    color: var(--navy);
+    font-family: 'Noto Serif Armenian', serif;
+    font-style: italic;
+    font-size: 27px;
+    margin: 25px 0 18px;
 }
 
 .location-button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 10px;
-    padding: 14px 26px;
-    margin-top: 20px;
-    border: 1px solid var(--navy);
-    border-radius: 4px;
-    color: #FFFFFF;
-    text-decoration: none;
-    font-size: 12px;
+    gap: 9px;
     background: var(--navy);
-    box-shadow: 0 5px 15px #23344D15;
-    transition: .35s ease;
+    color: white;
+    text-decoration: none;
+    padding: 14px 26px;
+    font-size: 12px;
+    border: 1px solid var(--navy);
+    transition: .3s ease;
 }
 
 .location-button:hover {
     background: var(--navy-light);
-    transform: translateY(-3px);
 }
 
-.vertical-line {
-    width: 1px;
-    height: 40px;
-    background: var(--silver-dark);
-    margin: 28px auto;
+.location-button svg {
+    width: 17px;
+    height: 17px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
 }
 
 .event-time {
     font-size: 58px;
-    line-height: 1.3;
-    color: var(--navy);
+    line-height: 1.2;
+    margin-top: 25px;
 }
 
 .event-date {
     font-size: 13px;
-    margin-top: 10px;
+    line-height: 2;
+    margin-top: 12px;
+}
+
+/* COUNTDOWN */
+
+.countdown-section {
+    background: linear-gradient(
+        135deg,
+        #DCE1E8 0%,
+        #F9F8F5 48%,
+        #D4DAE2 100%
+    );
+    border-top: 1px solid #BFC3C980;
+    border-bottom: 1px solid #BFC3C980;
+}
+
+.countdown {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    max-width: 420px;
+    margin: 30px auto 0;
+}
+
+.countdown-box {
+    padding: 17px 3px 13px;
+    border: 1px solid #A7B0BE;
+    background: linear-gradient(
+        145deg,
+        #FFFFFFB0,
+        #DCE1E880
+    );
+    box-shadow: inset 0 1px 2px #FFFFFF;
+}
+
+.countdown-value {
+    display: block;
+    font-size: clamp(28px, 8vw, 45px);
+    line-height: 1.2;
+    color: var(--navy);
+}
+
+.countdown-label {
+    display: block;
+    margin-top: 9px;
+    font-size: 10px;
+    color: var(--navy-light);
 }
 
 /* RSVP */
 
 .rsvp-section {
     background: linear-gradient(
-        145deg,
-        #E0E5EC,
-        #F8F6F1 60%,
-        #D8DFE7
+        160deg,
+        #FFFCF7,
+        #F4EFE7
     );
 }
 
-.rsvp-balloon-left {
-    left: -65px;
-    top: 35px;
-}
-
-.rsvp-balloon-right {
-    right: -70px;
-    bottom: 50px;
-    animation-delay: -2s;
+.rsvp-description {
+    font-size: 13px;
+    line-height: 1.9;
+    max-width: 330px;
+    margin: 0 auto 30px;
 }
 
 .rsvp-card {
-    position: relative;
     max-width: 420px;
-    margin: auto;
-    border: 1px solid #8995A5;
-    border-radius: 8px;
-    background: #FFFCF7D9;
-    padding: 35px 23px 30px;
-    box-shadow: 0 12px 35px #23344D0C;
-}
-
-.rsvp-card::before {
-    content: '';
-    position: absolute;
-    inset: 7px;
-    border: 1px solid #BFC3C960;
-    pointer-events: none;
-    border-radius: 4px;
-}
-
-.rsvp-card .section-title {
-    font-size: 25px;
-    line-height: 1.7;
-}
-
-.rsvp-description {
-    font-size: 12px;
-    line-height: 1.9;
-    margin: 0 auto 30px;
-    max-width: 280px;
-    color: var(--navy-light);
+    margin: 0 auto;
+    padding: 25px 19px;
+    border: 1px solid #A7B0BE;
+    border-radius: 16px;
+    background: #FFFFFF70;
+    box-shadow: 0 8px 30px #23344D08;
 }
 
 .field-label {
     display: block;
     text-align: left;
-    font-size: 12px;
-    margin-bottom: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--navy);
+    line-height: 1.7;
+    margin-bottom: 10px;
 }
 
 .name-input {
     width: 100%;
-    padding: 14px 0;
-    border: none;
-    border-bottom: 1px solid var(--silver-dark);
-    border-radius: 0;
-    outline: none;
-    background: transparent;
+    min-width: 0;
+    padding: 15px 13px;
+    border: 1px solid #A7B0BE;
+    border-radius: 9px;
+    background: #FFFFFFB0;
     color: var(--navy);
+    font-family: 'Noto Sans Armenian', sans-serif;
     font-size: 16px;
-    margin-bottom: 25px;
+    outline: none;
+    transition: .3s ease;
 }
 
 .name-input::placeholder {
-    color: #65758B;
+    color: #8995A5;
     font-size: 12px;
 }
 
 .name-input:focus {
-    border-bottom-color: var(--navy);
+    border-color: var(--navy);
+    box-shadow: 0 0 0 3px #23344D10;
+}
+
+.name-input:disabled {
+    background: #E5E7EB;
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+.name-field {
+    margin-bottom: 25px;
+}
+
+/* SIDE-BY-SIDE PARTICIPATION BUTTONS */
+
+.attendance-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 25px;
 }
 
 .radio-option {
+    position: relative;
     display: flex;
+    flex-direction: column;
     align-items: center;
+    justify-content: center;
     gap: 12px;
-    padding: 16px 12px;
-    border: 1px solid #A7B0BE;
-    border-radius: 5px;
-    text-align: left;
+    aspect-ratio: 1;
+    min-height: 120px;
+    padding: 14px 8px;
+    border: 1.5px solid #A7B0BE;
+    border-radius: 12px;
+    background: #FFFFFF80;
+    color: var(--navy);
+    text-align: center;
     font-size: 12px;
-    margin-bottom: 12px;
+    line-height: 1.6;
     cursor: pointer;
     transition: .3s ease;
-    background: #FFFFFF50;
 }
 
 .radio-option input {
-    accent-color: var(--navy);
-    width: 17px;
-    height: 17px;
-    flex-shrink: 0;
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}
+
+.attendance-emoji {
+    font-size: 32px;
+    line-height: 1;
 }
 
 .radio-option:has(input:checked) {
-    background: #DCE3EC;
+    background: linear-gradient(
+        145deg,
+        #E7ECF3,
+        #CCD5E2
+    );
     border-color: var(--navy);
+    box-shadow: inset 0 0 0 1px var(--navy);
 }
+
+.radio-option:focus-within {
+    outline: 2px solid var(--navy);
+    outline-offset: 3px;
+}
+
+/* FAMILY MEMBER COUNT — ALWAYS VISIBLE */
+
+#guest-count-field {
+    display: block;
+    text-align: left;
+    margin: 0 0 25px;
+}
+
+#guest-count {
+    display: block;
+    width: 100%;
+    min-height: 50px;
+}
+
+/* SUBMIT BUTTON */
 
 .submit-button {
     width: 100%;
-    padding: 16px;
-    margin-top: 12px;
     border: 1px solid var(--navy);
-    border-radius: 4px;
+    border-radius: 9px;
     background: var(--navy);
     color: #FFFFFF;
+    padding: 17px 10px;
     font-size: 13px;
-    font-weight: 400;
+    font-weight: 500;
     transition: .3s ease;
-    box-shadow: 0 5px 15px #23344D15;
 }
 
 .submit-button:hover {
     background: var(--navy-light);
-    transform: translateY(-2px);
 }
 
 .submit-button:disabled {
-    opacity: .5;
+    opacity: .6;
     cursor: wait;
 }
 
 #form-message {
     font-size: 12px;
     line-height: 1.9;
-    margin-top: 18px;
 }
 
-#form-message:empty {
-    display: none;
+#form-message.success,
+#form-message.error {
+    margin-top: 18px;
+    padding: 14px;
+    border-radius: 8px;
 }
 
 #form-message.success {
-    background: #E0E6ED;
-    border: 1px solid #A7B0BE;
-    border-radius: 5px;
-    padding: 18px 12px;
-    animation: entrance .6s ease both;
+    background: #DCE3EC;
+    color: var(--navy);
 }
 
 #form-message.error {
-    color: #A05252;
+    background: #F4E4E4;
+    color: #943F3F;
 }
 
 /* CLOSING SECTION */
 
-.footer {
-    position: relative;
-    overflow: hidden;
-    text-align: center;
-    padding: 65px 30px 30px;
+.closing-section {
     background: radial-gradient(
         ellipse at center,
         #FFFCF7,
-        #E4DCD0
+        #EAE3D8
     );
+    padding: 75px 25px 35px;
 }
 
-.footer h2 {
-    font-size: 29px;
-    line-height: 1.8;
+.closing-title {
+    font-size: 35px;
+    margin-bottom: 15px;
 }
 
-.footer-name {
+.closing-name {
     font-family: 'Noto Serif Armenian', serif;
     font-style: italic;
-    font-size: 37px;
+    font-size: 22px;
     margin-top: 20px;
 }
 
-.footer-date {
-    font-size: 12px;
-    letter-spacing: 3px;
-}
-
-.footer-heart {
-    margin-top: 20px;
-}
-
-.footer-heart .white-heart {
-    font-size: 30px;
-}
-
-.footer .b1 {
+.closing-balloon-left {
     left: -50px;
+    top: 20px;
 }
 
-.footer .b2 {
-    right: -50px;
+.closing-balloon-right {
+    right: -55px;
+    top: 65px;
+    animation-delay: -3s;
 }
 
 .brand {
+    margin-top: 65px;
     font-family: 'Bodoni Moda', Georgia, serif;
     font-style: italic;
-    font-size: 19px;
-    letter-spacing: 2px;
+    font-size: 25px;
     color: var(--navy-light);
-    margin-top: 45px;
 }
 
-/* NEW NAVY, SILVER & WHITE CONFETTI */
+/* CONFETTI */
 
 #confettiCanvas {
     position: fixed;
@@ -906,103 +885,54 @@ section {
     pointer-events: none;
 }
 
-/* MOBILE OPTIMIZATION */
+/* MOBILE */
 
 @media (max-width: 360px) {
+
     section {
         padding-left: 18px;
         padding-right: 18px;
     }
 
-    .cover-name {
-        font-size: 36px;
-    }
-
-    .cover-description {
-        font-size: 18px;
-    }
-
-    .calendar-grid {
-        gap: 4px;
-    }
-
-    .calendar-card {
-        padding-left: 9px;
-        padding-right: 9px;
-    }
-
-    .time-label {
-        font-size: 9px;
-    }
-
     .rsvp-card {
-        padding-left: 15px;
-        padding-right: 15px;
-    }
-}
-
-@media (max-height: 650px) {
-    .cover-content {
-        margin-bottom: 65px;
+        padding: 20px 13px;
     }
 
-    .cover-content .ornament {
-        margin: 10px auto;
+    .radio-option {
+        font-size: 11px;
+        padding: 10px 5px;
     }
 
-    .cover-name {
-        font-size: 36px;
+    .countdown {
+        gap: 5px;
     }
 
-    .cover-description {
-        font-size: 18px;
-        line-height: 1.6;
-    }
-
-    .cover-content .line {
-        margin: 15px auto;
-    }
-
-    .cover-heart {
-        margin-top: 8px;
-    }
-
-    .swipe-button {
-        bottom: 20px;
+    .countdown-label {
+        font-size: 9px;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
+
+    *,
+    *::before,
+    *::after {
         animation-duration: .01ms !important;
         transition-duration: .01ms !important;
-        scroll-behavior: auto !important;
     }
 
     .reveal {
         opacity: 1;
         transform: none;
     }
-
-    .heart-mark path {
-        stroke-dashoffset: 0;
-    }
 }
-</style>
 
-<noscript>
-<style>
-.cover { display: none; }
-body.locked { overflow: auto; }
-.reveal { opacity: 1; transform: none; }
 </style>
-</noscript>
-
 </head>
 
 <body class="locked">
 
-<!-- OPENING SCREEN -->
+<!-- OPENING PAGE -->
 
 <div class="cover" id="cover">
 
@@ -1021,29 +951,25 @@ body.locked { overflow: auto; }
 
     <div class="cover-content">
 
-        <p class="cover-heading">
-            ԾՆՆԴՅԱՆ ՀՐԱՎԵՐ
-        </p>
+        <div class="cover-heading">
+            ԾՆԴՆՅԱՆ ՀՐԱՎԵՐ
+        </div>
 
         <div class="ornament">✧</div>
 
-        <p class="cover-description"
-   style="margin: 0; line-height: 1.6;">
-    Սիրով հրավիրում ենք ձեզ միասին նշելու մեր որդու՝
-</p>
+        <p class="cover-description">
+            Սիրով հրավիրում ենք ձեզ միասին նշելու մեր որդու՝
+        </p>
 
-<h1 class="cover-name"
-    style="font-size: clamp(27px, 7.5vw, 42px);
-           margin-top: 8px;
-           line-height: 1.4;">
-     Հովսեփի, 10-ամյակը
-</h1>
+        <h1 class="cover-name">
+            Հովսեփի, 10-ամյակը
+        </h1>
 
         <div class="line"></div>
 
-        <p class="cover-date">
+        <div class="cover-date">
             14.12.2026
-        </p>
+        </div>
 
         <div class="cover-heart">
             <span class="white-heart">🤍</span>
@@ -1051,18 +977,20 @@ body.locked { overflow: auto; }
 
     </div>
 
-    <button class="swipe-button"
-            id="openButton"
-            type="button">
-
+    <button
+        class="swipe-button"
+        id="open-button"
+        type="button"
+    >
         <div class="swipe-arrow"></div>
 
-        Սահեցրեք վերև՝<br>
-        հրավիրատոմսը բացելու համար
+        Սահեցրեք վերև՝ հրավիրատոմսը բացելու համար
 
     </button>
 
 </div>
+
+<!-- MAIN INVITATION -->
 
 <main id="invitation">
 
@@ -1070,50 +998,95 @@ body.locked { overflow: auto; }
 
     <section class="calendar-section">
 
-        <div class="balloon calendar-balloon-left"></div>
-        <div class="balloon silver calendar-balloon-right"></div>
+        <div class="balloon silver calendar-balloon-left"></div>
 
-        <span class="sparkle s1">✧</span>
-        <span class="sparkle s4">✦</span>
+        <div class="balloon calendar-balloon-right"></div>
 
         <div class="reveal">
 
-            <div class="ornament">
-                <span class="white-heart"></span>
-            </div>
+            <div class="ornament">✦</div>
 
             <h2 class="section-title">
-                Սիրով սպասում եմ ձեզ
+                Սպասված օրը
             </h2>
-
-            <div class="line"></div>
 
             <div class="calendar-card">
 
-                <h2 class="calendar-title">
+                <h3 class="calendar-title">
                     Դեկտեմբեր
-                </h2>
+                </h3>
 
                 <div class="calendar-year number">
                     2026
                 </div>
 
-                <div class="calendar-grid" id="calendar">
+                <div class="weekdays">
 
-                    <div class="weekday">Երկ</div>
-                    <div class="weekday">Երք</div>
-                    <div class="weekday">Չրք</div>
-                    <div class="weekday">Հնգ</div>
-                    <div class="weekday">Ուրբ</div>
-                    <div class="weekday">Շբթ</div>
-                    <div class="weekday">Կիր</div>
+                    <span>Երկ</span>
+                    <span>Երք</span>
+                    <span>Չրք</span>
+                    <span>Հնգ</span>
+                    <span>Ուրբ</span>
+                    <span>Շբթ</span>
+                    <span>Կիր</span>
 
                 </div>
 
-                <p class="calendar-caption">
-                    14 դեկտեմբերի · Երկուշաբթի
-                </p>
+                <div
+                    class="calendar-grid"
+                    id="calendar"
+                ></div>
 
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- VENUE AND TIME -->
+
+    <section class="venue-section">
+
+        <div class="reveal">
+
+            <div class="ornament">✧</div>
+
+            <h2 class="section-title">
+                Վայրը և ժամը
+            </h2>
+
+            <div class="venue-name">
+                Ադանա կոմպլեքս
+            </div>
+
+            <a
+                class="location-button"
+                href="https://maps.app.goo.gl/gexATzH3AvU8Do4aA?g_st=ic"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+
+                <svg viewBox="0 0 24 24">
+
+                    <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/>
+
+                    <circle cx="12" cy="10" r="2.5"/>
+
+                </svg>
+
+                Ինչպես հասնել
+
+            </a>
+
+            <div class="line"></div>
+
+            <div class="event-time number">
+                18:00
+            </div>
+
+            <div class="event-date">
+                Երկուշաբթի<br>
+                14 դեկտեմբերի, 2026
             </div>
 
         </div>
@@ -1124,93 +1097,72 @@ body.locked { overflow: auto; }
 
     <section class="countdown-section">
 
-        <div class="balloon silver countdown-balloon-left"></div>
-        <div class="balloon countdown-balloon-right"></div>
-
-        <span class="sparkle s1">✧</span>
-        <span class="sparkle s4">✦</span>
-
         <div class="reveal">
 
             <div class="ornament">✦</div>
 
-            <h2 class="section-title" id="countdown-title">
-                Մնացել է...
+            <h2
+                class="section-title"
+                id="countdown-title"
+            >
+                Մնացել...
             </h2>
 
             <div class="countdown">
 
-                <div class="time-box">
-                    <span class="time-value" id="days">00</span>
-                    <span class="time-label">Օր</span>
+                <div class="countdown-box">
+
+                    <span
+                        class="countdown-value number"
+                        id="days"
+                    >00</span>
+
+                    <span class="countdown-label">
+                        Օր
+                    </span>
+
                 </div>
 
-                <div class="time-box">
-                    <span class="time-value" id="hours">00</span>
-                    <span class="time-label">Ժամ</span>
+                <div class="countdown-box">
+
+                    <span
+                        class="countdown-value number"
+                        id="hours"
+                    >00</span>
+
+                    <span class="countdown-label">
+                        Ժամ
+                    </span>
+
                 </div>
 
-                <div class="time-box">
-                    <span class="time-value" id="minutes">00</span>
-                    <span class="time-label">Րոպե</span>
+                <div class="countdown-box">
+
+                    <span
+                        class="countdown-value number"
+                        id="minutes"
+                    >00</span>
+
+                    <span class="countdown-label">
+                        Րոպե
+                    </span>
+
                 </div>
 
-                <div class="time-box">
-                    <span class="time-value" id="seconds">00</span>
-                    <span class="time-label">Վայրկյան</span>
+                <div class="countdown-box">
+
+                    <span
+                        class="countdown-value number"
+                        id="seconds"
+                    >00</span>
+
+                    <span class="countdown-label">
+                        Վայրկյան
+                    </span>
+
                 </div>
 
             </div>
-
-        </div>
-
-    </section>
-
-    <!-- VENUE -->
-
-    <section class="venue-section">
-
-        <span class="sparkle s2">✧</span>
-        <span class="sparkle s3">✦</span>
-
-        <div class="reveal">
-
-            <h2 class="section-title">
-                Վայրը և ժամը
-            </h2>
-
-            <div class="line"></div>
-
-            <svg class="venue-icon"
-                 viewBox="0 0 24 28"
-                 fill="none"
-                 stroke="currentColor"
-                 stroke-width="1.3"
-                 aria-hidden="true">
-
-                <path d="M21 10c0 7-9 16-9 16S3 17 3 10a9 9 0 1 1 18 0Z"/>
-                <circle cx="12" cy="10" r="3.5"/>
-
-            </svg>
-
-   <h3 class="venue-name">
-    Ադանա կոմպլեքս
-</h3>
-
-<a class="location-button"
-   href="https://www.google.com/maps/dir/?api=1&amp;destination=Adana+Complex,+Araksavan,+Armenia&amp;travelmode=driving">
-    Ինչպես հասնել
-    <span>↗</span>
-</a>
-
-<div class="vertical-line"></div>
-            <div class="event-time number">
-                18:00
-            </div>
-
-            <p class="event-date">
-                14 դեկտեմբերի, 2026 թ.
-            </p>
 
         </div>
 
@@ -1220,103 +1172,148 @@ body.locked { overflow: auto; }
 
     <section class="rsvp-section">
 
-        <div class="balloon rsvp-balloon-left"></div>
-        <div class="balloon silver rsvp-balloon-right"></div>
+        <div class="reveal">
 
-        <span class="sparkle s1">✦</span>
-
-        <div class="rsvp-card reveal">
-
-            <div class="ornament">
-                <span class="white-heart">🤍</span>
-            </div>
+            <div class="ornament">✧</div>
 
             <h2 class="section-title">
-                Հաստատեք ձեր<br>
-                մասնակցությունը
+                Հաստատեք ձեր մասնակցությունը
             </h2>
 
             <p class="rsvp-description">
-                Խնդրում ենք նախապես տեղեկացնել՝
-                կկարողանա՞ք մասնակցել տոնին։
+                Խնդրում ենք տեղեկացնել մեզ ձեր մասնակցության մասին։
             </p>
 
-            <form id="rsvp-form"
-                  action="https://formspree.io/f/mwlojnen"
-                  method="POST">
+            <div class="rsvp-card">
 
-                <label class="field-label" for="guest-name">
-                    Անուն, ազգանուն
-                </label>
-
-                <input
-                    class="name-input"
-                    type="text"
-                    id="guest-name"
-                    name="name"
-                    placeholder="Գրեք ձեր անունը, ազգանունը"
-                    autocomplete="name"
-                    maxlength="120"
-                    required
+                <form
+                    id="rsvp-form"
+                    action="https://formspree.io/f/mwlojnen"
+                    method="POST"
                 >
 
-                <div class="attendance-options">
+                    <!-- PARTICIPATION BUTTONS -->
 
-    <label class="radio-option">
-        <input type="radio"
-               name="attendance"
-               value="Կմասնակցեմ"
-               required>
+                    <div class="field-label">
+                        Կմասնակցե՞ք տոնին։
+                    </div>
 
-        <span class="attendance-emoji">🤍</span>
-        <span>Սիրով կմասնակցեմ</span>
-    </label>
+                    <div class="attendance-options">
 
-    <label class="radio-option">
-        <input type="radio"
-               name="attendance"
-               value="Չեմ կարող մասնակցել">
+                        <label class="radio-option">
 
-        <span class="attendance-emoji">😔</span>
-        <span>Ցավոք, չեմ կարող մասնակցել</span>
-    </label>
+                            <input
+                                type="radio"
+                                name="attendance"
+                                value="Կմասնակցեմ"
+                                required
+                            >
 
-</div>
+                            <span class="attendance-emoji">
+                                🤍
+                            </span>
 
-                <input
-                    type="hidden"
-                    name="event"
-                    value="Հովսեփի 10-ամյակ — 14.12.2026"
-                >
+                            <span>
+                                Սիրով կմասնակցեմ
+                            </span>
 
-                <input
-                    type="hidden"
-                    name="_subject"
-                    value="Նոր պատասխան — Հովսեփի ծննդյան հրավեր"
-                >
+                        </label>
 
-                <input
-                    type="text"
-                    name="_gotcha"
-                    style="display:none"
-                    tabindex="-1"
-                    autocomplete="off"
-                >
+                        <label class="radio-option">
 
-                <button
-                    type="submit"
-                    class="submit-button"
-                    id="submit-button">
+                            <input
+                                type="radio"
+                                name="attendance"
+                                value="Չեմ կարող մասնակցել"
+                                required
+                            >
 
-                    Ուղարկել պատասխանը
+                            <span class="attendance-emoji">
+                                😔
+                            </span>
 
-                </button>
+                            <span>
+                                Ցավոք, չեմ կարող մասնակցել
+                            </span>
 
-                <p id="form-message"
-                   role="status"
-                   aria-live="polite"></p>
+                        </label>
 
-            </form>
+                    </div>
+
+                    <!-- NAME AND SURNAME -->
+
+                    <div class="name-field">
+
+                        <label
+                            class="field-label"
+                            for="guest-name"
+                        >
+                            Անուն, ազգանուն
+                        </label>
+
+                        <input
+                            class="name-input"
+                            type="text"
+                            id="guest-name"
+                            name="name"
+                            placeholder="Գրեք ձեր անունը, ազգանունը"
+                            autocomplete="name"
+                            required
+                        >
+
+                    </div>
+
+                    <!-- FAMILY MEMBER COUNT -->
+
+                    <div id="guest-count-field">
+
+                        <label
+                            class="field-label"
+                            for="guest-count"
+                        >
+                            Ձեր ընտանիքից քանի՞ հոգի կմասնակցի։
+                        </label>
+
+                        <input
+                            class="name-input"
+                            type="number"
+                            id="guest-count"
+                            name="guest_count"
+                            placeholder="Նշեք քանակը"
+                            min="1"
+                            step="1"
+                            inputmode="numeric"
+                        >
+
+                    </div>
+
+                    <!-- EVENT INFORMATION -->
+
+                    <input
+                        type="hidden"
+                        name="event"
+                        value="Հովսեփի 10-ամյակ — 14.12.2026"
+                    >
+
+                    <!-- SUBMIT -->
+
+                    <button
+                        class="submit-button"
+                        id="submit-button"
+                        type="submit"
+                    >
+                        Ուղարկել պատասխանը
+                    </button>
+
+                    <div
+                        id="form-message"
+                        role="status"
+                        aria-live="polite"
+                    ></div>
+
+                </form>
+
+            </div>
 
         </div>
 
@@ -1324,34 +1321,24 @@ body.locked { overflow: auto; }
 
     <!-- CLOSING -->
 
-    <footer class="footer">
+    <section class="closing-section">
 
-        <div class="balloon silver b1"></div>
-        <div class="balloon b2"></div>
+        <div class="balloon silver closing-balloon-left"></div>
 
-        <span class="sparkle s2">✧</span>
-        <span class="sparkle s3">✦</span>
+        <div class="balloon closing-balloon-right"></div>
 
         <div class="reveal">
 
-            <div class="ornament">✧</div>
+            <div class="ornament">✦</div>
 
-            <h2>
+            <h2 class="closing-title">
                 Մինչ հանդիպում
             </h2>
 
-            <p class="footer-name">
+            <span class="white-heart">🤍</span>
+
+            <p class="closing-name">
                 Սիրով՝ Հովսեփ
-            </p>
-
-            <div class="footer-heart">
-                <span class="white-heart">🤍</span>
-            </div>
-
-            <div class="line"></div>
-
-            <p class="footer-date">
-                14.12.2026
             </p>
 
             <div class="brand">
@@ -1360,92 +1347,84 @@ body.locked { overflow: auto; }
 
         </div>
 
-    </footer>
+    </section>
 
 </main>
 
 <script>
 
-/* OPENING ANIMATION */
+/* OPEN INVITATION */
 
 const cover = document.getElementById('cover');
-const invitation = document.getElementById('invitation');
 
-invitation.inert = true;
+const openButton = document.getElementById('open-button');
 
-let opened = false;
-let startY = 0;
-let startX = 0;
+let invitationOpened = false;
+
+let touchStartY = 0;
 
 function openInvitation() {
 
-    if (opened) return;
+    if (invitationOpened) return;
 
-    opened = true;
+    invitationOpened = true;
 
     cover.classList.add('opened');
 
     document.body.classList.remove('locked');
 
-    invitation.inert = false;
-
-    document.getElementById('openButton').blur();
-
-    window.scrollTo({
-        top: 0,
-        behavior: 'instant'
-    });
-
-    // Confetti bursts as the cover slides upward.
-    launchConfetti();
+    window.scrollTo(0, 0);
 
     initializeReveal();
 
-    setTimeout(() => {
-        cover.setAttribute('aria-hidden', 'true');
-    }, 1300);
+    setTimeout(launchConfetti, 350);
+
 }
 
-document.getElementById('openButton')
-    .addEventListener('click', openInvitation);
+openButton.addEventListener('click', openInvitation);
 
-cover.addEventListener('touchstart', e => {
+cover.addEventListener('click', openInvitation);
 
-    startY = e.touches[0].clientY;
-    startX = e.touches[0].clientX;
+cover.addEventListener('touchstart', event => {
 
-}, { passive: true });
+    touchStartY = event.touches[0].clientY;
 
-cover.addEventListener('touchend', e => {
+}, {
+    passive: true
+});
 
-    const distanceY =
-        startY - e.changedTouches[0].clientY;
+cover.addEventListener('touchend', event => {
 
-    const distanceX = Math.abs(
-        startX - e.changedTouches[0].clientX
-    );
+    const touchEndY = event.changedTouches[0].clientY;
 
-    if (distanceY > 45 && distanceY > distanceX) {
+    if (touchStartY - touchEndY > 45) {
+
         openInvitation();
+
     }
 
-}, { passive: true });
+}, {
+    passive: true
+});
 
-cover.addEventListener('wheel', e => {
+cover.addEventListener('wheel', event => {
 
-    if (e.deltaY > 15) {
+    if (event.deltaY > 20) {
+
         openInvitation();
+
     }
 
-}, { passive: true });
+}, {
+    passive: true
+});
 
 
-/* SCROLL ANIMATIONS */
+/* SCROLL REVEAL */
 
 function initializeReveal() {
 
-    const elements =
-        document.querySelectorAll('.reveal');
+    const elements = document.querySelectorAll('.reveal');
 
     if ('IntersectionObserver' in window) {
 
@@ -1456,6 +1435,7 @@ function initializeReveal() {
                 if (entry.isIntersecting) {
 
                     entry.target.classList.add('visible');
+
                     observer.unobserve(entry.target);
 
                 }
@@ -1467,16 +1447,21 @@ function initializeReveal() {
         });
 
         elements.forEach(el => {
+
             observer.observe(el);
+
         });
 
     } else {
 
         elements.forEach(el => {
+
             el.classList.add('visible');
+
         });
 
     }
+
 }
 
 
@@ -1491,7 +1476,9 @@ const offset = (firstDay + 6) % 7;
 for (let i = 0; i < offset; i++) {
 
     const blank = document.createElement('div');
+
     blank.className = 'day';
+
     calendar.appendChild(blank);
 
 }
@@ -1501,6 +1488,7 @@ for (let day = 1; day <= 31; day++) {
     const cell = document.createElement('div');
 
     cell.className = 'day';
+
     cell.textContent = day;
 
     if (day === 14) {
@@ -1513,13 +1501,16 @@ for (let day = 1; day <= 31; day++) {
         );
 
         cell.innerHTML = `
+
             <span style="position:relative;z-index:1">
                 14
             </span>
 
-            <svg class="heart-mark"
-                 viewBox="0 0 60 60"
-                 aria-hidden="true">
+            <svg
+                class="heart-mark"
+                viewBox="0 0 60 60"
+                aria-hidden="true"
+            >
 
                 <path d="
                     M30 52
@@ -1530,11 +1521,13 @@ for (let day = 1; day <= 31; day++) {
                 "/>
 
             </svg>
+
         `;
 
     }
 
     calendar.appendChild(cell);
+
 }
 
 
@@ -1582,9 +1575,10 @@ function updateCountdown() {
     if (distance === 0) {
 
         document.getElementById('countdown-title')
-            .textContent = 'Այսօր է մեր տոնը։';
+            .textContent = 'Մեր տոնն արդեն սկսվել է։';
 
     }
+
 }
 
 updateCountdown();
@@ -1592,7 +1586,7 @@ updateCountdown();
 setInterval(updateCountdown, 1000);
 
 
-/* NEW CINEMATIC CONFETTI BURST */
+/* CINEMATIC NAVY AND SILVER CONFETTI */
 
 let confettiFrame = 0;
 
@@ -1621,11 +1615,15 @@ function launchConfetti() {
     const ctx = canvas.getContext('2d');
 
     if (!ctx) {
+
         canvas.remove();
+
         return;
+
     }
 
     const w = window.innerWidth;
+
     const h = window.innerHeight;
 
     const dpr = Math.min(
@@ -1634,12 +1632,13 @@ function launchConfetti() {
     );
 
     canvas.width = w * dpr;
+
     canvas.height = h * dpr;
 
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    // Midnight navy, metallic silver and pearl white.
     const colors = [
+
         '#23344D',
         '#19283D',
         '#526781',
@@ -1647,10 +1646,13 @@ function launchConfetti() {
         '#E5E8ED',
         '#FFFFFF',
         '#929CAA'
+
     ];
 
     const particles = Array.from(
+
         { length: 150 },
+
         (_, i) => {
 
             const side = i % 2 === 0 ? 1 : -1;
@@ -1684,6 +1686,7 @@ function launchConfetti() {
             };
 
         }
+
     );
 
     const start = performance.now();
@@ -1706,6 +1709,7 @@ function launchConfetti() {
         particles.forEach(p => {
 
             p.x += p.vx * dt;
+
             p.y += p.vy * dt;
 
             p.vy += p.gravity * dt;
@@ -1713,11 +1717,13 @@ function launchConfetti() {
             p.vx *= Math.pow(0.985, dt);
 
             p.angle += p.spin * dt;
+
             p.phase += 0.13 * dt;
 
             ctx.save();
 
             ctx.translate(p.x, p.y);
+
             ctx.rotate(p.angle);
 
             ctx.globalAlpha = Math.max(
@@ -1757,27 +1763,37 @@ function launchConfetti() {
                         ctx.lineTo(x, y);
 
                     }
+
                 }
 
                 ctx.closePath();
+
                 ctx.fill();
 
             } else {
 
                 const gradient = ctx.createLinearGradient(
+
                     -p.size / 2,
+
                     0,
+
                     p.size / 2,
+
                     0
+
                 );
 
                 gradient.addColorStop(0, p.color);
 
                 gradient.addColorStop(
+
                     0.5,
+
                     p.color === '#FFFFFF'
                         ? '#E0E4EA'
                         : '#F6F8FC'
+
                 );
 
                 gradient.addColorStop(1, p.color);
@@ -1785,10 +1801,15 @@ function launchConfetti() {
                 ctx.fillStyle = gradient;
 
                 ctx.fillRect(
+
                     -p.size / 2,
+
                     -p.size * 0.7,
+
                     p.size,
+
                     p.size * 1.4
+
                 );
 
             }
@@ -1809,9 +1830,11 @@ function launchConfetti() {
             canvas.remove();
 
         }
+
     }
 
     confettiFrame = requestAnimationFrame(animate);
+
 }
 
 
@@ -1827,6 +1850,57 @@ const message = document.getElementById('form-message');
 const submitButton =
     document.getElementById('submit-button');
 
+const guestCount =
+    document.getElementById('guest-count');
+
+
+/* FAMILY MEMBER COUNT */
+
+function updateGuestCount() {
+
+    const selected = form.querySelector(
+        'input[name="attendance"]:checked'
+    );
+
+    const attending =
+        selected?.value === 'Կմասնակցեմ';
+
+    const declining =
+        selected?.value === 'Չեմ կարող մասնակցել';
+
+    guestCount.required = attending;
+
+    guestCount.disabled = declining;
+
+    if (declining) {
+
+        guestCount.value = '';
+
+    }
+
+}
+
+form.querySelectorAll('input[name="attendance"]')
+    .forEach(radio => {
+
+        radio.addEventListener(
+            'change',
+            updateGuestCount
+        );
+
+    });
+
+form.addEventListener('reset', () => {
+
+    setTimeout(updateGuestCount, 0);
+
+});
+
+updateGuestCount();
+
+
+/* SUBMIT RSVP */
+
 form.addEventListener('submit', async e => {
 
     e.preventDefault();
@@ -1837,6 +1911,8 @@ form.addEventListener('submit', async e => {
     guestName.value = guestName.value.trim();
 
     message.className = '';
+
+    message.textContent = '';
 
     if (!guestName.value) {
 
@@ -1869,23 +1945,61 @@ form.addEventListener('submit', async e => {
     const attending =
         attendance.value === 'Կմասնակցեմ';
 
+    if (attending) {
+
+        const count = Number(guestCount.value);
+
+        if (
+            !guestCount.value ||
+            !Number.isInteger(count) ||
+            count < 1
+        ) {
+
+            message.className = 'error';
+
+            message.textContent =
+                'Խնդրում ենք նշել քանակը։';
+
+            guestCount.focus();
+
+            return;
+
+        }
+
+    }
+
     submitButton.disabled = true;
 
     submitButton.textContent = 'Ուղարկվում է...';
 
-    message.textContent = '';
-
     try {
 
+        const formData = new FormData(form);
+
+        if (!attending) {
+
+            formData.set('guest_count', '0');
+
+        }
+
         const response = await fetch(
+
             FORMSPREE_ENDPOINT,
+
             {
+
                 method: 'POST',
-                body: new FormData(form),
+
+                body: formData,
+
                 headers: {
+
                     'Accept': 'application/json'
+
                 }
+
             }
+
         );
 
         if (response.ok) {
