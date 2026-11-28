@@ -1909,28 +1909,37 @@ const guestCount =
 /* FAMILY MEMBER COUNT */
 
 function updateGuestCount() {
+    const adults = document.getElementById('adults');
+    const children = document.getElementById('children');
+    const total = document.getElementById('total-guests');
 
     const selected = form.querySelector(
         'input[name="attendance"]:checked'
     );
 
-    const attending =
-        selected?.value === 'Կմասնակցեմ';
-
     const declining =
         selected?.value === 'Չեմ կարող մասնակցել';
 
-    guestCount.required = attending;
-
-    guestCount.disabled = declining;
+    adults.disabled = declining;
+    children.disabled = declining;
 
     if (declining) {
-
-        guestCount.value = '';
-
+        adults.value = '0';
+        children.value = '0';
     }
 
+    const count = Number(adults.value || 0)
+                + Number(children.value || 0);
+
+    guestCount.value = count;
+    total.textContent = count;
 }
+
+document.getElementById('adults')
+    .addEventListener('input', updateGuestCount);
+
+document.getElementById('children')
+    .addEventListener('input', updateGuestCount);
 
 form.querySelectorAll('input[name="attendance"]')
     .forEach(radio => {
