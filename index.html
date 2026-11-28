@@ -4,25 +4,31 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#F3EDE4">
+<meta name="theme-color" content="#F4EFE7">
 
-<title>Հովսեփի ծննդյան հրավեր </title>
+<title>Հովսեփի ծննդյան հրավեր 🤍</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Armenian:wght@400;500&family=Noto+Sans+Armenian:wght@300;400;500&family=Bodoni+Moda:ital,wght@1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Armenian:wght@400;500&family=Noto+Sans+Armenian:wght@300;400;500;600&family=Bodoni+Moda:ital,wght@1,400&display=swap" rel="stylesheet">
 
 <style>
 
+/* =========================
+   NAVY & SILVER
+========================= */
+
 :root {
-    --ivory: #F3EDE4;
-    --cream: #FAF7F1;
-    --champagne: #D9C9B5;
-    --taupe: #625447;
-    --gold: #A18B73;
-    --charcoal: #343230;
-    --border: #B6A38E;
+    --navy: #23344D;
+    --navy-light: #526781;
+    --midnight: #19283D;
+    --silver: #BFC3C9;
+    --silver-dark: #8995A5;
+    --ivory: #F4EFE7;
+    --cream: #FFFCF7;
+    --champagne: #C8BBAA;
+    --border: #A7B0BE;
 }
 
 * {
@@ -37,9 +43,9 @@ html {
 
 body {
     background: var(--ivory);
-    color: var(--taupe);
+    color: var(--navy);
     font-family: 'Noto Sans Armenian', sans-serif;
-    font-weight: 300;
+    font-weight: 400;
     overflow-x: hidden;
 }
 
@@ -72,30 +78,29 @@ h1, h2, h3 {
 }
 
 .ornament {
-    color: var(--gold);
-    font-size: 25px;
-    margin: 22px auto;
+    color: var(--silver-dark);
+    font-size: 26px;
+    margin: 20px auto;
 }
 
 .line {
     width: 45px;
     height: 1px;
-    background: var(--border);
+    background: var(--silver-dark);
     margin: 25px auto;
 }
 
 .white-heart {
     display: inline-block;
-    font-size: 22px;
+    font-size: 24px;
+    filter: drop-shadow(0 2px 5px #23344D20);
     animation: heartbeat 3s ease-in-out infinite;
-    filter: drop-shadow(0 2px 5px #A18B7340);
 }
 
 @keyframes heartbeat {
     0%, 100% {
         transform: scale(1);
     }
-
     50% {
         transform: scale(1.12);
     }
@@ -112,9 +117,9 @@ h1, h2, h3 {
     min-height: 100svh;
     background: radial-gradient(
         ellipse at 50% 45%,
-        #FAF7F1 0%,
-        #EEE5D9 55%,
-        #DED2C2 100%
+        #FFFCF7 0%,
+        #F4EFE7 55%,
+        #DED6CA 100%
     );
     display: flex;
     justify-content: center;
@@ -137,8 +142,8 @@ h1, h2, h3 {
 
 .cover-frame {
     position: absolute;
-    inset: 17px;
-    border: 1px solid #A9998466;
+    inset: 16px;
+    border: 1px solid #8995A590;
     pointer-events: none;
 }
 
@@ -148,21 +153,20 @@ h1, h2, h3 {
     width: 85%;
     max-width: 440px;
     padding: 15px;
-    margin-bottom: 35px;
+    margin-bottom: 45px;
     animation: entrance 1.8s ease both;
 }
 
 .cover-heading {
     font-size: 12px;
     letter-spacing: 2px;
-    font-weight: 300;
+    font-weight: 400;
 }
 
 .cover-name {
     font-size: clamp(39px, 11vw, 62px);
     line-height: 1.5;
-    font-style: italic;
-    color: var(--taupe);
+    color: var(--navy);
 }
 
 .cover-description {
@@ -176,11 +180,11 @@ h1, h2, h3 {
 .cover-date {
     font-size: 13px;
     letter-spacing: 4px;
-    font-weight: 300;
+    font-weight: 400;
 }
 
 .cover-heart {
-    margin-top: 18px;
+    margin-top: 20px;
 }
 
 @keyframes entrance {
@@ -188,35 +192,36 @@ h1, h2, h3 {
         opacity: 0;
         transform: translateY(22px);
     }
-
     to {
         opacity: 1;
         transform: translateY(0);
     }
 }
 
-/* SWIPE TO OPEN */
+/* =========================
+   SWIPE TO OPEN
+========================= */
 
 .swipe-button {
     position: absolute;
-    bottom: max(42px, env(safe-area-inset-bottom));
+    bottom: max(38px, env(safe-area-inset-bottom));
     left: 50%;
     transform: translateX(-50%);
     width: 80%;
     z-index: 10;
     border: none;
     background: transparent;
-    color: var(--taupe);
+    color: var(--navy);
     font-size: 11px;
     line-height: 1.9;
-    font-weight: 300;
+    padding: 10px;
 }
 
 .swipe-arrow {
     width: 15px;
     height: 15px;
-    border-top: 1px solid var(--taupe);
-    border-left: 1px solid var(--taupe);
+    border-top: 1px solid var(--navy);
+    border-left: 1px solid var(--navy);
     transform: rotate(45deg);
     margin: 0 auto 18px;
     animation: swipeUp 2s infinite;
@@ -227,7 +232,6 @@ h1, h2, h3 {
         transform: translateY(5px) rotate(45deg);
         opacity: .5;
     }
-
     50% {
         transform: translateY(-9px) rotate(45deg);
         opacity: 1;
@@ -235,7 +239,7 @@ h1, h2, h3 {
 }
 
 /* =========================
-   FLOATING BALLOONS
+   METALLIC BALLOONS
 ========================= */
 
 .balloon {
@@ -246,16 +250,16 @@ h1, h2, h3 {
     pointer-events: none;
     animation: balloonFloat 6s ease-in-out infinite;
     background: radial-gradient(
-        ellipse at 28% 22%,
-        #C0BFBD 0%,
-        #777572 12%,
-        #454341 30%,
-        #242321 68%,
-        #605D59 100%
+        ellipse at 27% 20%,
+        #B8C7DF 0%,
+        #5C708F 17%,
+        #23344D 42%,
+        #101C30 75%,
+        #526781 100%
     );
     box-shadow:
         inset -7px -10px 20px #FFFFFF15,
-        4px 10px 20px #51483D10;
+        4px 10px 20px #23344D15;
 }
 
 .balloon::before {
@@ -265,7 +269,7 @@ h1, h2, h3 {
     left: 18%;
     width: 28%;
     height: 14%;
-    background: #FFFFFF50;
+    background: #FFFFFF65;
     border-radius: 50%;
     transform: rotate(-30deg);
     filter: blur(3px);
@@ -276,31 +280,32 @@ h1, h2, h3 {
     position: absolute;
     top: 99%;
     left: 50%;
-    height: 115px;
+    height: 110px;
     width: 1px;
-    background: #8D8175;
+    background: #8995A5;
     transform-origin: top;
-    transform: rotate(6deg);
-}
-
-.balloon.pearl {
-    background: radial-gradient(
-        ellipse at 28% 22%,
-        #FFFFFF 0%,
-        #F4EFE6 23%,
-        #DED4C5 55%,
-        #B9A995 100%
-    );
+    transform: rotate(7deg);
 }
 
 .balloon.silver {
     background: radial-gradient(
-        ellipse at 30% 22%,
+        ellipse at 27% 20%,
         #FFFFFF 0%,
-        #D8D6D2 20%,
-        #A09E99 48%,
-        #777570 80%,
-        #C5C1BB 100%
+        #D2D6DC 20%,
+        #858B95 40%,
+        #E9EBEF 58%,
+        #9198A1 80%,
+        #C9CDD4 100%
+    );
+}
+
+.balloon.pearl {
+    background: radial-gradient(
+        ellipse at 27% 20%,
+        #FFFFFF 0%,
+        #F8F4ED 25%,
+        #D8D0C4 75%,
+        #BCB2A4 100%
     );
 }
 
@@ -317,7 +322,7 @@ h1, h2, h3 {
 }
 
 .b3 {
-    top: -40px;
+    top: -45px;
     right: 65px;
     width: 80px;
     height: 100px;
@@ -327,16 +332,12 @@ h1, h2, h3 {
 .b4 {
     bottom: 13%;
     left: -70px;
-    width: 110px;
-    height: 140px;
     animation-delay: -1s;
 }
 
 .b5 {
     bottom: 7%;
     right: -70px;
-    width: 100px;
-    height: 125px;
     animation-delay: -4s;
 }
 
@@ -344,17 +345,18 @@ h1, h2, h3 {
     0%, 100% {
         transform: translateY(0) rotate(-4deg);
     }
-
     50% {
         transform: translateY(-17px) rotate(5deg);
     }
 }
 
-/* FLOATING SPARKLES */
+/* =========================
+   SILVER SPARKLES
+========================= */
 
 .sparkle {
     position: absolute;
-    color: var(--gold);
+    color: var(--silver-dark);
     pointer-events: none;
     animation: sparkle 3s ease-in-out infinite;
 }
@@ -388,13 +390,12 @@ h1, h2, h3 {
 
 @keyframes sparkle {
     0%, 100% {
-        opacity: .8;
+        opacity: .9;
         transform: scale(1);
     }
-
     50% {
-        opacity: .2;
-        transform: scale(.65);
+        opacity: .25;
+        transform: scale(.7);
     }
 }
 
@@ -413,6 +414,7 @@ section {
     position: relative;
     text-align: center;
     padding: 65px 27px;
+    overflow: hidden;
 }
 
 .section-title {
@@ -422,6 +424,8 @@ section {
 }
 
 .reveal {
+    position: relative;
+    z-index: 2;
     opacity: 0;
     transform: translateY(30px);
     transition:
@@ -439,19 +443,54 @@ section {
 ========================= */
 
 .calendar-section {
-    padding-top: 75px;
+    padding-top: 65px;
     background: linear-gradient(
-        160deg,
-        #FAF7F1,
-        #F0E7DA
+        145deg,
+        #FFFCF7,
+        #F0EAE0
     );
+}
+
+.calendar-balloon-left {
+    top: 25px;
+    left: -65px;
+    width: 100px;
+    height: 125px;
+}
+
+.calendar-balloon-right {
+    right: -65px;
+    bottom: 60px;
+    animation-delay: -2s;
 }
 
 .calendar-card {
     position: relative;
     max-width: 400px;
-    margin: auto;
-    padding: 30px 14px;
+    margin: 30px auto 0;
+    padding: 30px 14px 24px;
+    border: 1px solid #8995A590;
+    background: #FFFFFF40;
+}
+
+.calendar-card::before,
+.calendar-card::after {
+    content: '✦';
+    position: absolute;
+    color: var(--silver-dark);
+    font-size: 16px;
+    background: #F7F3EC;
+    padding: 0 6px;
+}
+
+.calendar-card::before {
+    top: -11px;
+    left: 12px;
+}
+
+.calendar-card::after {
+    bottom: -11px;
+    right: 12px;
 }
 
 .calendar-title {
@@ -460,22 +499,22 @@ section {
 }
 
 .calendar-year {
-    font-size: 26px;
-    color: var(--gold);
+    font-size: 28px;
+    color: var(--navy-light);
     margin-bottom: 30px;
     letter-spacing: 3px;
 }
 
 .calendar-grid {
     display: grid;
-    grid-template-columns: repeat(7, 1fr);
+    grid-template-columns: repeat(7, minmax(0, 1fr));
     gap: 7px;
 }
 
 .weekday {
     font-size: 10px;
-    font-weight: 400;
-    color: #817160;
+    font-weight: 500;
+    color: var(--navy-light);
     padding-bottom: 12px;
 }
 
@@ -486,12 +525,11 @@ section {
     justify-content: center;
     align-items: center;
     font-size: 14px;
-    font-weight: 300;
 }
 
 .special {
-    font-weight: 500;
-    color: #78604B;
+    font-weight: 600;
+    color: var(--navy);
 }
 
 .heart-mark {
@@ -503,9 +541,9 @@ section {
 }
 
 .heart-mark path {
-    fill: none;
-    stroke: #A18B73;
-    stroke-width: 1.8;
+    fill: #BFC3C920;
+    stroke: var(--navy);
+    stroke-width: 2;
     stroke-linecap: round;
     stroke-linejoin: round;
     stroke-dasharray: 200;
@@ -526,46 +564,67 @@ section {
     font-size: 12px;
     margin-top: 28px;
     line-height: 1.9;
-    color: var(--taupe);
+    color: var(--navy);
 }
 
 /* =========================
-   COUNTDOWN
+   COUNTDOWN — SILVER
 ========================= */
 
 .countdown-section {
     background: linear-gradient(
-        135deg,
-        #E1D5C5,
-        #F2EAE0,
-        #DCCDBC
+        145deg,
+        #DCE1E8 0%,
+        #F9F8F5 50%,
+        #D4DAE2 100%
     );
-    padding: 60px 20px;
-    overflow: hidden;
+    padding: 55px 20px 65px;
 }
 
 .countdown-section::before {
     content: '';
     position: absolute;
     inset: 12px;
-    border: 1px solid #B6A38E55;
+    border: 1px solid #8995A570;
     pointer-events: none;
+}
+
+.countdown-balloon-left {
+    top: -65px;
+    left: -30px;
+    width: 110px;
+    height: 135px;
+}
+
+.countdown-balloon-right {
+    bottom: -85px;
+    right: -30px;
+    width: 120px;
+    height: 145px;
+    animation-delay: -3s;
 }
 
 .countdown {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 8px;
     max-width: 430px;
     margin: 30px auto 0;
 }
 
 .time-box {
+    position: relative;
     padding: 19px 3px;
-    border: 1px solid #B6A38E80;
-    border-radius: 70px 70px 8px 8px;
-    background: #FFFFFF30;
-    backdrop-filter: blur(5px);
+    border: 1px solid #9CA8B9;
+    border-radius: 5px;
+    background: linear-gradient(
+        145deg,
+        #FFFFFFA0,
+        #E3E7EC60
+    );
+    box-shadow:
+        0 5px 15px #23344D08,
+        inset 0 1px 0 #FFFFFF;
 }
 
 .time-value {
@@ -574,18 +633,14 @@ section {
     font-style: italic;
     font-size: clamp(30px, 9vw, 46px);
     font-variant-numeric: tabular-nums;
-    color: #78624D;
+    color: var(--navy);
 }
 
 .time-label {
     display: block;
     font-size: 10px;
-    margin-top: 7px;
-    color: var(--taupe);
-}
-
-.countdown-heart {
-    margin-top: 28px;
+    margin-top: 8px;
+    color: var(--navy-light);
 }
 
 /* =========================
@@ -601,7 +656,7 @@ section {
 .venue-icon {
     width: 33px;
     height: 38px;
-    color: var(--gold);
+    color: var(--navy-light);
     margin: 12px auto 20px;
     animation: locationFloat 3s ease-in-out infinite;
 }
@@ -610,7 +665,6 @@ section {
     0%, 100% {
         transform: translateY(0);
     }
-
     50% {
         transform: translateY(-5px);
     }
@@ -619,7 +673,7 @@ section {
 .venue-name {
     font-size: clamp(27px, 7vw, 37px);
     line-height: 1.6;
-    color: var(--taupe);
+    color: var(--navy);
 }
 
 .location-button {
@@ -627,38 +681,38 @@ section {
     align-items: center;
     justify-content: center;
     gap: 10px;
-    padding: 13px 25px;
+    padding: 14px 26px;
     margin-top: 20px;
-    border: 1px solid var(--border);
-    border-radius: 50px;
-    color: var(--taupe);
+    border: 1px solid var(--navy);
+    border-radius: 4px;
+    color: #FFFFFF;
     text-decoration: none;
     font-size: 12px;
-    background: transparent;
+    background: var(--navy);
+    box-shadow: 0 5px 15px #23344D15;
     transition: .35s ease;
 }
 
 .location-button:hover {
-    background: var(--champagne);
+    background: var(--navy-light);
     transform: translateY(-3px);
 }
 
 .vertical-line {
     width: 1px;
     height: 40px;
-    background: var(--border);
+    background: var(--silver-dark);
     margin: 28px auto;
 }
 
 .event-time {
     font-size: 58px;
     line-height: 1.3;
-    color: #8B735B;
+    color: var(--navy);
 }
 
 .event-date {
     font-size: 13px;
-    font-weight: 300;
     margin-top: 10px;
 }
 
@@ -669,19 +723,41 @@ section {
 .rsvp-section {
     background: linear-gradient(
         145deg,
-        #EDE3D6,
-        #F7F1E9
+        #E0E5EC,
+        #F8F6F1 60%,
+        #D8DFE7
     );
+}
+
+.rsvp-balloon-left {
+    left: -65px;
+    top: 35px;
+}
+
+.rsvp-balloon-right {
+    right: -70px;
+    bottom: 50px;
+    animation-delay: -2s;
 }
 
 .rsvp-card {
     position: relative;
     max-width: 420px;
     margin: auto;
-    border: 1px solid #B6A38E90;
-    border-radius: 150px 150px 8px 8px;
-    background: #FAF7F170;
-    padding: 45px 23px 30px;
+    border: 1px solid #8995A5;
+    border-radius: 8px;
+    background: #FFFCF7D9;
+    padding: 35px 23px 30px;
+    box-shadow: 0 12px 35px #23344D0C;
+}
+
+.rsvp-card::before {
+    content: '';
+    position: absolute;
+    inset: 7px;
+    border: 1px solid #BFC3C960;
+    pointer-events: none;
+    border-radius: 4px;
 }
 
 .rsvp-card .section-title {
@@ -694,6 +770,7 @@ section {
     line-height: 1.9;
     margin: 0 auto 30px;
     max-width: 280px;
+    color: var(--navy-light);
 }
 
 .field-label {
@@ -707,65 +784,67 @@ section {
     width: 100%;
     padding: 14px 0;
     border: none;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--silver-dark);
     border-radius: 0;
     outline: none;
     background: transparent;
-    color: var(--taupe);
+    color: var(--navy);
     font-size: 16px;
     margin-bottom: 25px;
 }
 
 .name-input::placeholder {
-    color: #938474;
+    color: #65758B;
     font-size: 12px;
 }
 
 .name-input:focus {
-    border-bottom-color: var(--taupe);
+    border-bottom-color: var(--navy);
 }
 
 .radio-option {
     display: flex;
     align-items: center;
     gap: 12px;
-    padding: 15px 12px;
-    border: 1px solid #B6A38E80;
-    border-radius: 6px;
+    padding: 16px 12px;
+    border: 1px solid #A7B0BE;
+    border-radius: 5px;
     text-align: left;
     font-size: 12px;
     margin-bottom: 12px;
     cursor: pointer;
     transition: .3s ease;
+    background: #FFFFFF50;
 }
 
 .radio-option input {
-    accent-color: #8B735B;
+    accent-color: var(--navy);
     width: 17px;
     height: 17px;
     flex-shrink: 0;
 }
 
 .radio-option:has(input:checked) {
-    background: #D9C9B560;
-    border-color: #8B735B;
+    background: #DCE3EC;
+    border-color: var(--navy);
 }
 
 .submit-button {
     width: 100%;
     padding: 16px;
     margin-top: 12px;
-    border: 1px solid #78624D;
-    border-radius: 50px;
-    background: #78624D;
-    color: var(--cream);
+    border: 1px solid var(--navy);
+    border-radius: 4px;
+    background: var(--navy);
+    color: #FFFFFF;
     font-size: 13px;
     font-weight: 400;
     transition: .3s ease;
+    box-shadow: 0 5px 15px #23344D15;
 }
 
 .submit-button:hover {
-    background: #62503F;
+    background: var(--navy-light);
     transform: translateY(-2px);
 }
 
@@ -785,9 +864,9 @@ section {
 }
 
 #form-message.success {
-    background: #E5DACA;
-    border: 1px solid #B6A38E70;
-    border-radius: 8px;
+    background: #E0E6ED;
+    border: 1px solid #A7B0BE;
+    border-radius: 5px;
     padding: 18px 12px;
     animation: entrance .6s ease both;
 }
@@ -797,18 +876,18 @@ section {
 }
 
 /* =========================
-   FOOTER
+   CLOSING SECTION
 ========================= */
 
 .footer {
     position: relative;
     overflow: hidden;
     text-align: center;
-    padding: 70px 30px 30px;
+    padding: 65px 30px 30px;
     background: radial-gradient(
         ellipse at center,
-        #F7F2EA,
-        #E1D4C3
+        #FFFCF7,
+        #E4DCD0
     );
 }
 
@@ -831,7 +910,18 @@ section {
 
 .footer-heart {
     margin-top: 20px;
+}
+
+.footer-heart .white-heart {
     font-size: 30px;
+}
+
+.footer .b1 {
+    left: -50px;
+}
+
+.footer .b2 {
+    right: -50px;
 }
 
 .brand {
@@ -839,12 +929,12 @@ section {
     font-style: italic;
     font-size: 19px;
     letter-spacing: 2px;
-    color: #A18B73;
+    color: var(--navy-light);
     margin-top: 45px;
 }
 
 /* =========================
-   CONFETTI
+   NAVY & SILVER CONFETTI
 ========================= */
 
 .confetti {
@@ -887,6 +977,11 @@ section {
         gap: 4px;
     }
 
+    .calendar-card {
+        padding-left: 9px;
+        padding-right: 9px;
+    }
+
     .time-label {
         font-size: 9px;
     }
@@ -900,11 +995,11 @@ section {
 @media (max-height: 650px) {
 
     .cover-content {
-        margin-bottom: 45px;
+        margin-bottom: 65px;
     }
 
     .cover-content .ornament {
-        margin: 12px auto;
+        margin: 10px auto;
     }
 
     .cover-name {
@@ -913,10 +1008,11 @@ section {
 
     .cover-description {
         font-size: 18px;
+        line-height: 1.6;
     }
 
     .cover-content .line {
-        margin: 17px auto;
+        margin: 15px auto;
     }
 
     .cover-heart {
@@ -924,7 +1020,7 @@ section {
     }
 
     .swipe-button {
-        bottom: 25px;
+        bottom: 20px;
     }
 }
 
@@ -947,6 +1043,15 @@ section {
 }
 
 </style>
+
+<noscript>
+<style>
+.cover { display: none; }
+body.locked { overflow: auto; }
+.reveal { opacity: 1; transform: none; }
+</style>
+</noscript>
+
 </head>
 
 <body class="locked">
@@ -960,9 +1065,9 @@ section {
     <div class="cover-frame"></div>
 
     <div class="balloon b1"></div>
-    <div class="balloon pearl b2"></div>
-    <div class="balloon silver b3"></div>
-    <div class="balloon pearl b4"></div>
+    <div class="balloon silver b2"></div>
+    <div class="balloon pearl b3"></div>
+    <div class="balloon silver b4"></div>
     <div class="balloon b5"></div>
 
     <span class="sparkle s1">✦</span>
@@ -999,7 +1104,9 @@ section {
 
     </div>
 
-    <button class="swipe-button" id="openButton">
+    <button class="swipe-button"
+            id="openButton"
+            type="button">
 
         <div class="swipe-arrow"></div>
 
@@ -1010,13 +1117,20 @@ section {
 
 </div>
 
-<main id="invitation" inert>
+<main id="invitation">
 
     <!-- ======================
          CALENDAR
     ======================= -->
 
     <section class="calendar-section">
+
+        <div class="balloon calendar-balloon-left"></div>
+
+        <div class="balloon silver calendar-balloon-right"></div>
+
+        <span class="sparkle s1">✧</span>
+        <span class="sparkle s4">✦</span>
 
         <div class="reveal">
 
@@ -1068,12 +1182,20 @@ section {
 
     <section class="countdown-section">
 
+        <div class="balloon silver countdown-balloon-left"></div>
+
+        <div class="balloon countdown-balloon-right"></div>
+
+        <span class="sparkle s1">✧</span>
+        <span class="sparkle s4">✦</span>
+
         <div class="reveal">
 
             <div class="ornament">✦</div>
 
-            <h2 class="section-title" id="countdown-title">
-                Տոնին մնացել է
+            <h2 class="section-title"
+                id="countdown-title">
+                Մնացել...
             </h2>
 
             <div class="countdown">
@@ -1100,10 +1222,6 @@ section {
 
             </div>
 
-            <div class="countdown-heart">
-                <span class="white-heart">🤍</span>
-            </div>
-
         </div>
 
     </section>
@@ -1113,6 +1231,9 @@ section {
     ======================= -->
 
     <section class="venue-section">
+
+        <span class="sparkle s2">✧</span>
+        <span class="sparkle s3">✦</span>
 
         <div class="reveal">
 
@@ -1126,7 +1247,7 @@ section {
                  viewBox="0 0 24 28"
                  fill="none"
                  stroke="currentColor"
-                 stroke-width="1.2"
+                 stroke-width="1.3"
                  aria-hidden="true">
 
                 <path d="M21 10c0 7-9 16-9 16S3 17 3 10a9 9 0 1 1 18 0Z"/>
@@ -1170,6 +1291,12 @@ section {
 
     <section class="rsvp-section">
 
+        <div class="balloon rsvp-balloon-left"></div>
+
+        <div class="balloon silver rsvp-balloon-right"></div>
+
+        <span class="sparkle s1">✦</span>
+
         <div class="rsvp-card reveal">
 
             <div class="ornament">
@@ -1190,8 +1317,11 @@ section {
                   action="https://formspree.io/f/mwlojnen"
                   method="POST">
 
-                <label class="field-label" for="guest-name">
+                <label class="field-label"
+                       for="guest-name">
+
                     Անուն, ազգանուն
+
                 </label>
 
                 <input
@@ -1214,7 +1344,9 @@ section {
                         required
                     >
 
-                    Սիրով կմասնակցեմ 🤍
+                    <span>
+                        Սիրով կմասնակցեմ 🤍
+                    </span>
 
                 </label>
 
@@ -1226,7 +1358,9 @@ section {
                         value="Չեմ կարող մասնակցել"
                     >
 
-                    Ցավոք, չեմ կարող մասնակցել
+                    <span>
+                        Ցավոք, չեմ կարող մասնակցել 😔
+                    </span>
 
                 </label>
 
@@ -1270,18 +1404,18 @@ section {
     </section>
 
     <!-- ======================
-         FOOTER
+         CLOSING
     ======================= -->
 
     <footer class="footer">
 
-        <div class="balloon pearl b1"></div>
+        <div class="balloon silver b1"></div>
         <div class="balloon b2"></div>
 
         <span class="sparkle s2">✧</span>
         <span class="sparkle s3">✦</span>
 
-        <div class="reveal" style="position:relative;z-index:2">
+        <div class="reveal">
 
             <div class="ornament">✧</div>
 
@@ -1322,6 +1456,8 @@ section {
 const cover = document.getElementById('cover');
 const invitation = document.getElementById('invitation');
 
+invitation.inert = true;
+
 let opened = false;
 let startY = 0;
 let startX = 0;
@@ -1340,13 +1476,18 @@ function openInvitation() {
 
     document.getElementById('openButton').blur();
 
-    window.scrollTo(0, 0);
+    window.scrollTo({
+        top: 0,
+        behavior: 'instant'
+    });
 
     setTimeout(() => {
 
         cover.setAttribute('aria-hidden', 'true');
 
         launchConfetti();
+
+        initializeReveal();
 
     }, 500);
 }
@@ -1393,39 +1534,46 @@ cover.addEventListener('wheel', e => {
    SCROLL ANIMATIONS
 ========================= */
 
-if ('IntersectionObserver' in window) {
+function initializeReveal() {
 
-    const observer = new IntersectionObserver(entries => {
+    const elements =
+        document.querySelectorAll('.reveal');
 
-        entries.forEach(entry => {
+    if ('IntersectionObserver' in window) {
 
-            if (entry.isIntersecting) {
+        const observer = new IntersectionObserver(entries => {
 
-                entry.target.classList.add('visible');
+            entries.forEach(entry => {
 
-                observer.unobserve(entry.target);
+                if (entry.isIntersecting) {
 
-            }
+                    entry.target.classList.add('visible');
+
+                    observer.unobserve(entry.target);
+
+                }
+
+            });
+
+        }, {
+            threshold: 0.12
+        });
+
+        elements.forEach(el => {
+
+            observer.observe(el);
 
         });
 
-    }, {
-        threshold: 0.12
-    });
+    } else {
 
-    document.querySelectorAll('.reveal').forEach(el => {
+        elements.forEach(el => {
 
-        observer.observe(el);
+            el.classList.add('visible');
 
-    });
+        });
 
-} else {
-
-    document.querySelectorAll('.reveal').forEach(el => {
-
-        el.classList.add('visible');
-
-    });
+    }
 
 }
 
@@ -1447,6 +1595,7 @@ for (let i = 0; i < offset; i++) {
     blank.className = 'day';
 
     calendar.appendChild(blank);
+
 }
 
 for (let day = 1; day <= 31; day++) {
@@ -1467,7 +1616,10 @@ for (let day = 1; day <= 31; day++) {
         );
 
         cell.innerHTML = `
-            14
+            <span style="position:relative;z-index:1">
+                14
+            </span>
+
             <svg class="heart-mark"
                  viewBox="0 0 60 60"
                  aria-hidden="true">
@@ -1482,9 +1634,11 @@ for (let day = 1; day <= 31; day++) {
 
             </svg>
         `;
+
     }
 
     calendar.appendChild(cell);
+
 }
 
 
@@ -1535,9 +1689,10 @@ function updateCountdown() {
     if (distance === 0) {
 
         document.getElementById('countdown-title')
-            .textContent = 'Տոնի ժամը հասել է 🤍';
+            .textContent = 'Այսօր է մեր տոնը։';
 
     }
+
 }
 
 updateCountdown();
@@ -1546,7 +1701,7 @@ setInterval(updateCountdown, 1000);
 
 
 /* =========================
-   CHAMPAGNE CONFETTI
+   NAVY & SILVER CONFETTI
 ========================= */
 
 function launchConfetti() {
@@ -1557,13 +1712,13 @@ function launchConfetti() {
 
     const colors = [
 
-        '#A18B73',
-        '#D9C9B5',
-        '#F3EDE4',
-        '#777570',
-        '#343230',
-        '#C5C1BB',
-        '#FFFFFF'
+        '#23344D',
+        '#526781',
+        '#BFC3C9',
+        '#DCE3EC',
+        '#8995A5',
+        '#FFFFFF',
+        '#C8BBAA'
 
     ];
 
@@ -1578,12 +1733,21 @@ function launchConfetti() {
         piece.style.left =
             Math.random() * 100 + 'vw';
 
-        if (i % 12 === 0) {
+        if (i % 14 === 0) {
 
             piece.textContent = '🤍';
 
             piece.style.fontSize =
                 12 + Math.random() * 9 + 'px';
+
+        } else if (i % 7 === 0) {
+
+            piece.textContent = '✦';
+
+            piece.style.color = '#8995A5';
+
+            piece.style.fontSize =
+                10 + Math.random() * 12 + 'px';
 
         } else {
 
@@ -1617,13 +1781,14 @@ function launchConfetti() {
         document.body.appendChild(piece);
 
         setTimeout(() => piece.remove(), 6500);
+
     }
+
 }
 
 
 /* =========================
    FORMSPREE RSVP
-   CONNECTED ENDPOINT
 ========================= */
 
 const FORMSPREE_ENDPOINT =
@@ -1657,7 +1822,26 @@ form.addEventListener('submit', async e => {
         guestName.focus();
 
         return;
+
     }
+
+    const attendance = form.querySelector(
+        'input[name="attendance"]:checked'
+    );
+
+    if (!attendance) {
+
+        message.className = 'error';
+
+        message.textContent =
+            'Խնդրում ենք ընտրել պատասխանը։';
+
+        return;
+
+    }
+
+    const attending =
+        attendance.value === 'Կմասնակցեմ';
 
     submitButton.disabled = true;
 
@@ -1687,7 +1871,11 @@ form.addEventListener('submit', async e => {
 
             form.reset();
 
-            launchConfetti();
+            if (attending) {
+
+                launchConfetti();
+
+            }
 
         } else {
 
