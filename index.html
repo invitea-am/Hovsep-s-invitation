@@ -1265,21 +1265,73 @@ section {
 
                     <!-- FAMILY MEMBER COUNT -->
 
-                    <div id="guest-count-field">
+                    <!-- FAMILY MEMBERS -->
 
-                        <label
-                            class="field-label"
-                            for="guest-count"
-                        >
-                            Ձեր ընտանիքից քանի՞ հոգի կմասնակցի։
-                        </label>
+<div id="guest-count-field">
 
-                        <input
-                            class="name-input"
-                            type="number"
-                            id="guest-count"
-                            name="guest_count"
-                            placeholder="Նշեք քանակը"
+    <div class="field-label">
+        Ձեր ընտանիքից քանի՞ հոգի կմասնակցի։
+    </div>
+
+    <div style="display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 12px;">
+
+        <div>
+            <label class="field-label" for="adults">
+                Մեծահասակներ
+            </label>
+
+            <input
+                class="name-input"
+                type="number"
+                id="adults"
+                name="adults"
+                placeholder="0"
+                min="0"
+                step="1"
+                inputmode="numeric"
+            >
+        </div>
+
+        <div>
+            <label class="field-label" for="children">
+                Երեխաներ
+            </label>
+
+            <input
+                class="name-input"
+                type="number"
+                id="children"
+                name="children"
+                placeholder="0"
+                min="0"
+                step="1"
+                inputmode="numeric"
+            >
+        </div>
+
+    </div>
+
+    <div style="display: flex;
+                justify-content: space-between;
+                margin-top: 18px;
+                padding-top: 14px;
+                border-top: 1px solid #BFC3C9;
+                font-size: 13px;">
+
+        <span>Ընդհանուր քանակը</span>
+
+        <strong id="total-guests">0</strong>
+
+    </div>
+
+    <input type="hidden"
+           name="guest_count"
+           id="guest-count"
+           value="0">
+
+</div>
                             min="1"
                             step="1"
                             inputmode="numeric"
